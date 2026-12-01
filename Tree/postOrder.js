@@ -5,16 +5,25 @@ class Node {
     this.right = null;
   }
 }
+
 const tree = new Node(1);
-tree.left = 2;
-tree.right = 3;
-tree.left.left = 4;
-tree.right.right = 5;
+
+tree.left = new Node(2);
+tree.right = new Node(3);
+
+tree.left.left = new Node(4);
+tree.right.right = new Node(5);
 
 let ans = [];
+
 function postOrder(root) {
   if (!root) return;
+
   postOrder(root.left);
   postOrder(root.right);
   ans.push(root.data);
 }
+
+postOrder(tree);
+
+console.log(ans);
