@@ -46,7 +46,7 @@ function pivotIndex(arr) {
   }
 
   let leftSum = 0;
-  for (let i = 1; i < arr.length; i++) {
+  for (let i = 0; i < arr.length; i++) {
     // Pivot index mein arr[i] current element ko left sum ya right sum mein include nahi karte.
     let rightSum = sum - leftSum - arr[i]; //arr[i] minus kr rhe hai q ki current index ignore krna hai
     if (leftSum === rightSum) {
