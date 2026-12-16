@@ -22,6 +22,7 @@ function leftRightSum(root) {
 
   console.log("Left Sum:", leftSum);
   console.log("Right Sum:", rightSum);
+  return root.data + leftSum + rightSum;
 }
 
-leftRightSum(tree);
+console.log(leftRightSum(tree));

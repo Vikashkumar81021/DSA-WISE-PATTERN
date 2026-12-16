@@ -45,6 +45,25 @@ function subArraySum(arr, k) {
   return count;
 }
 
-let nums = [1, 1, 1],
-  k = 2;
-console.log(subArraySum(nums, k));
+// let nums = [1, 1, 1],
+//   k = 2;
+// console.log(subArraySum(nums, k));
+
+function longsetSubArraySum(arr, k) {
+  let max = 0;
+  for (let i = 0; i < arr.length; i++) {
+    let sum = 0;
+    for (let j = i; j < arr.length; j++) {
+      sum += arr[j];
+
+      if (sum === k) {
+        max = Math.max(max, j - i + 1);
+      }
+    }
+  }
+  return max;
+}
+
+let arr = [10, 5, 2, 7, 1, -10],
+  k = 15;
+console.log(longsetSubArraySum(arr, k));
