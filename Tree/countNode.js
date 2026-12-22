@@ -43,9 +43,21 @@ node.left = new Tree(10);
 node.right = new Tree(15);
 console.log("node", node);
 
-function countNode(root) {
+// function countNode(root) {
+//   if (root === null) return 0;
+
+//   return 1 + countNode(root.left) + countNode(root.right);
+// }
+// console.log(countNode(node));
+
+function totalCountNode(root) {
   if (root === null) return 0;
 
-  return 1 + countNode(root.left) + countNode(root.right);
+  let leftCount = totalCountNode(root.left);
+  let rightCount = totalCountNode(root.right);
+
+  return 1 + leftCount + rightCount;
 }
-console.log(countNode(node));
+
+//jb root.null pe jaate hai toh ye libe nhe chlata hai   return 1 + leftCount + rightCount;
+//isleya return 0 hota hai prevois node pe jine call keya hota hai
